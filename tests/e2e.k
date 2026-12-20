@@ -14,5 +14,9 @@ fn main() {
     let e = cli_history::save_history(h, "   ");
     assert(!e.ok && e.rc == 2);
     assert(cli_history::history_diagnostic(e.rc) == "blank_or_oversized_command");
+    assert(cli_history::history_diagnostic(99) == "unknown_error");
+    var bad_h = cli_history::History { cap: 0, .. };
+    let e1 = cli_history::save_history(bad_h, "ls");
+    assert(!e1.ok && e1.rc == 1);
     print("E2E OK");
 }
