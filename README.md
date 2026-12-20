@@ -1,6 +1,6 @@
 # k-cli-history
 
-K0812 · 历史命令管理 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0812 · 历史命令管理 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 有界命令历史管理器，支持连续重复抑制、空白命令拒绝与满容量 FIFO 淘汰，确保历史表容量严格受限。
 
@@ -11,7 +11,7 @@ K0812 · 历史命令管理 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import cli_history;`：
 
 ```sh
-k add kense-labs/k-cli-history --version "^0.1.0"
+k add kense-labs/k-cli-history --version "^0.1.1"
 k lock
 k audit
 ```
