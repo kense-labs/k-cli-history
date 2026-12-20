@@ -1,7 +1,7 @@
 namespace cli_history;
 
 import std;
-import .internal.core;
+import .internal.cli_history_core;
 
 struct History {
     cap:     i64         = 8,
@@ -28,7 +28,7 @@ fn save_history(h: History&, cmd: const u8[:]) -> SaveResult {
     if h.cap <= 0 || h.cap > 8 || h.count < 0 || h.count > h.cap {
         return SaveResult { ok: false, rc: 1, count_after: h.count, .. };
     }
-    if core::is_blank(cmd) || cmd.len > 63 {
+    if cli_history_core::is_blank(cmd) || cmd.len > 63 {
         return SaveResult { ok: false, rc: 2, count_after: h.count, .. };
     }
     if h.count > 0 && h.entries[h.count - 1][..] == cmd {
